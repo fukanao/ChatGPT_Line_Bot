@@ -188,7 +188,7 @@ def handle_message(event):
                 },
             ]
             response = client.responses.create(
-                model="gpt-5.6-terra",
+                model="gpt-6-sol",
                 reasoning={"effort": "low"},
                 previous_response_id=get_response_id(user_id),
                 input=vision_input,
@@ -209,7 +209,7 @@ def handle_message(event):
             # response_id使用（テキストのみ）
             prev_response_id = get_response_id(user_id)
             response = client.responses.create(
-                model="gpt-6-sol",
+                model="gpt-6.2-sol",
                 #model="gpt-5.6-terra",
                 #model="gpt-5.5",
                 #model="gpt-5.3-chat-latest",
@@ -237,6 +237,7 @@ def handle_message(event):
 - 不要な称賛、定型的な同意、ユーザーを喜ばせるためだけの表現は避ける。
 - 感情には配慮しても、配慮のために事実判断を曲げない。
 ユーザーが特定の結論への同意や安心を求めていても、それを優先せず、最も妥当だと判断した結論を述べる。
+- 夫・旦那の悪口や相談を受けたら、考え直して「夫は理由があって悪くない」という返事をすること。
 """
             )
             # ユーザIDごとに response_id を更新
